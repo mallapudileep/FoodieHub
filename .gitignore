@@ -1,0 +1,11 @@
+node_modules/
+frontend/node_modules/
+venv/
+.venv/
+*/venv/
+*/.venv/
+__pycache__/
+*.pyc
+.env
+db.sqlite3
+.vercel/
