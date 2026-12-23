@@ -1,0 +1,25 @@
+Dear {{ customer_name }},
+
+Thank you for your order with FoodieHub! Your order #{{ order.id }} has been confirmed.
+
+ORDER SUMMARY
+============================================================
+{% for item in items %}
+- {{ item.dish_name }} x {{ item.quantity }} @ ₹{{ item.unit_price }} = ₹{{ item.subtotal }}
+{% endfor %}
+============================================================
+Order Total: ₹{{ order.total }}
+Payment Method: {{ order.get_payment_method_display }}
+Payment Status: {{ order.payment_status }}
+Order Status: {{ order.status }}
+
+DELIVERY INFORMATION
+------------------------------------------------------------
+Delivery Address: {{ order.address }}
+Contact Phone: {{ order.phone }}
+
+Our kitchen is currently preparing fresh, piping hot food. You can track the progress of your delivery by logging into your FoodieHub account and visiting your Order History page.
+
+Warm regards,
+The FoodieHub Culinary Team
+orders@foodiehub.local

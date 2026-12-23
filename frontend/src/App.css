@@ -1,0 +1,30 @@
+/* App Container and Utility Helpers */
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.letter-spacing {
+  letter-spacing: 0.05em;
+}
+
+.status-badge-placed {
+  background-color: #0d6efd;
+}
+
+.status-badge-preparing {
+  background-color: #ffc107;
+  color: #000;
+}
+
+.status-badge-out-for-delivery {
+  background-color: #0dcaf0;
+  color: #000;
+}
+
+.status-badge-delivered {
+  background-color: #198754;
+}
+
+.status-badge-cancelled {
+  background-color: #dc3545;
+}
