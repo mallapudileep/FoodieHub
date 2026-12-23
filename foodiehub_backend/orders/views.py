@@ -12,9 +12,9 @@ from .emails import send_order_confirmation_email
 
 class OrderListCreateView(APIView):
     """
-    GET: Returns order history for the authenticated customer.
+    GET: Returns order history for authenticated customer.
     POST: Processes atomic checkout, validates cart items against menu prices,
-          freezes unit prices, and creates order records. Triggers email for COD.
+          freezes unit prices, and creates order records.
     """
     permission_classes = [permissions.IsAuthenticated]
 
@@ -102,17 +102,12 @@ class OrderListCreateView(APIView):
             request.session['cart'] = {}
             request.session.modified = True
 
-        # Send confirmation email for Cash on Delivery orders
         if order.payment_method == 'COD':
             send_order_confirmation_email(order)
 
         return Response(OrderSerializer(order).data, status=status.HTTP_201_CREATED)
 
 class OrderDetailView(APIView):
-    """
-    Returns full details for a single order belonging to the authenticated customer
-    or an administrator.
-    """
     permission_classes = [permissions.IsAuthenticated]
 
     def get(self, request, pk):

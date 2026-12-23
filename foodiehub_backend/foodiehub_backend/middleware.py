@@ -7,8 +7,8 @@ _is_ready = False
 
 class DatabaseInitMiddleware:
     """
-    Guarantees that the database tables, admin user, and menu items
-    are initialized on Vercel before any authentication or permission check runs.
+    Ensures that database tables, admin user, and menu items
+    are initialized on any fresh Vercel container.
     """
     def __init__(self, get_response):
         self.get_response = get_response
@@ -35,4 +35,33 @@ class DatabaseInitMiddleware:
                             _is_ready = True
                         except Exception:
                             pass
+        return self.get_response(request)
+
+
+class SessionUserRestorationMiddleware:
+    """
+    Restores newly registered or existing users on the local container
+    immediately after SessionMiddleware decodes the cookie.
+    """
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        if hasattr(request, 'session') and 'user_data' in request.session:
+            try:
+                u_data = request.session['user_data']
+                from django.contrib.auth.models import User
+                if not User.objects.filter(id=u_data['id']).exists():
+                    User.objects.create(
+                        id=u_data['id'],
+                        username=u_data['username'],
+                        email=u_data.get('email', ''),
+                        password=u_data.get('password', ''),
+                        first_name=u_data.get('first_name', ''),
+                        last_name=u_data.get('last_name', ''),
+                        is_staff=u_data.get('is_staff', False),
+                        is_active=True
+                    )
+            except Exception:
+                pass
         return self.get_response(request)
