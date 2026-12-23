@@ -13,7 +13,7 @@ load_dotenv(env_path)
 SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-dev-fallback-key-1234567890')
 DEBUG = os.getenv('DEBUG', 'True') == 'True'
 
-# Allow local addresses and all Vercel domains
+# Allow local dev and all Vercel domains
 allowed_hosts_env = os.getenv('ALLOWED_HOSTS', 'localhost,127.0.0.1')
 ALLOWED_HOSTS = [h.strip() for h in allowed_hosts_env.split(',') if h.strip()]
 for host in ['localhost', '127.0.0.1', '.vercel.app']:
@@ -30,7 +30,7 @@ INSTALLED_APPS = [
     # Third-party applications
     'rest_framework',
     'corsheaders',
-    # Project business apps
+    # Business apps
     'accounts',
     'menu',
     'cart',
@@ -89,7 +89,7 @@ if DB_NAME:
         }
     }
 else:
-    # On Vercel cloud serverless, /tmp is writable; locally it uses project root
+    # On Vercel serverless, /tmp is writable; locally it uses project root
     sqlite_path = Path('/tmp/db.sqlite3') if IS_VERCEL else BASE_DIR / 'db.sqlite3'
     DATABASES = {
         'default': {
@@ -129,13 +129,16 @@ REST_FRAMEWORK = {
     'PAGE_SIZE': 8,
 }
 
-SESSION_ENGINE = 'django.contrib.sessions.backends.db'
+# Cryptographically signed cookie session storage for serverless portability
+SESSION_ENGINE = 'django.contrib.sessions.backends.signed_cookies'
 SESSION_COOKIE_AGE = 86400 * 7
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = 'Lax'
+SESSION_COOKIE_SECURE = not DEBUG
 
 CSRF_COOKIE_HTTPONLY = False
 CSRF_COOKIE_SAMESITE = 'Lax'
+CSRF_COOKIE_SECURE = not DEBUG
 
 FRONTEND_URL = os.getenv('FRONTEND_URL', 'http://localhost:5173')
 

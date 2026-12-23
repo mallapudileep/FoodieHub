@@ -5,6 +5,7 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status, permissions
 from menu.models import Dish
+from menu.views import ensure_database_ready
 from .models import Order, OrderItem
 from .serializers import OrderSerializer, OrderCreateSerializer
 from .emails import send_order_confirmation_email
@@ -18,11 +19,13 @@ class OrderListCreateView(APIView):
     permission_classes = [permissions.IsAuthenticated]
 
     def get(self, request):
+        ensure_database_ready()
         orders = Order.objects.filter(user=request.user).order_by('-created_at')
         serializer = OrderSerializer(orders, many=True)
         return Response(serializer.data, status=status.HTTP_200_OK)
 
     def post(self, request):
+        ensure_database_ready()
         serializer = OrderCreateSerializer(data=request.data)
         if not serializer.is_valid():
             return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
@@ -113,6 +116,7 @@ class OrderDetailView(APIView):
     permission_classes = [permissions.IsAuthenticated]
 
     def get(self, request, pk):
+        ensure_database_ready()
         try:
             if request.user.is_staff:
                 order = Order.objects.get(pk=pk)
