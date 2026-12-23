@@ -12,7 +12,13 @@ load_dotenv(env_path)
 
 SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-dev-fallback-key-1234567890')
 DEBUG = os.getenv('DEBUG', 'True') == 'True'
-ALLOWED_HOSTS = [h.strip() for h in os.getenv('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')]
+
+# Allow local dev and all Vercel deployment URLs
+allowed_hosts_env = os.getenv('ALLOWED_HOSTS', 'localhost,127.0.0.1')
+ALLOWED_HOSTS = [h.strip() for h in allowed_hosts_env.split(',') if h.strip()]
+for host in ['localhost', '127.0.0.1', '.vercel.app']:
+    if host not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append(host)
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -127,9 +133,26 @@ SESSION_COOKIE_SAMESITE = 'Lax'
 CSRF_COOKIE_HTTPONLY = False
 CSRF_COOKIE_SAMESITE = 'Lax'
 
+# Origin and CORS settings for Local Development & Vercel Deployments
 FRONTEND_URL = os.getenv('FRONTEND_URL', 'http://localhost:5173')
-CSRF_TRUSTED_ORIGINS = [FRONTEND_URL, 'http://127.0.0.1:5173']
-CORS_ALLOWED_ORIGINS = [FRONTEND_URL, 'http://127.0.0.1:5173']
+
+CSRF_TRUSTED_ORIGINS = [
+    FRONTEND_URL,
+    'http://127.0.0.1:5173',
+    'http://localhost:5173',
+    'https://*.vercel.app',
+]
+
+CORS_ALLOWED_ORIGINS = [
+    FRONTEND_URL,
+    'http://127.0.0.1:5173',
+    'http://localhost:5173',
+]
+
+CORS_ALLOWED_ORIGIN_REGEXES = [
+    r"^https://.*\.vercel\.app$",
+]
+
 CORS_ALLOW_CREDENTIALS = True
 
 MOCK_PAYMENT_SECRET = os.getenv('MOCK_PAYMENT_SECRET', 'mock-secret-development-key-32ch')

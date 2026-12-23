@@ -1,4 +1,5 @@
-const BASE_URL = 'http://localhost:8000';
+// Automatically uses http://localhost:8000 locally, and relative paths on Vercel
+const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? (import.meta.env.PROD ? '' : 'http://localhost:8000');
 
 function getCookie(name) {
   let cookieValue = null;
