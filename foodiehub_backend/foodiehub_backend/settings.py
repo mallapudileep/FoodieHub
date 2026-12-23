@@ -4,7 +4,7 @@ from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Load .env file
+# Load .env configuration
 env_path = BASE_DIR.parent / '.env'
 if not env_path.exists():
     env_path = BASE_DIR / '.env'
@@ -13,7 +13,7 @@ load_dotenv(env_path)
 SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-dev-fallback-key-1234567890')
 DEBUG = os.getenv('DEBUG', 'True') == 'True'
 
-# Allow local dev and all Vercel deployment URLs
+# Allow local addresses and all Vercel domains
 allowed_hosts_env = os.getenv('ALLOWED_HOSTS', 'localhost,127.0.0.1')
 ALLOWED_HOSTS = [h.strip() for h in allowed_hosts_env.split(',') if h.strip()]
 for host in ['localhost', '127.0.0.1', '.vercel.app']:
@@ -27,10 +27,10 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    # Third-party
+    # Third-party applications
     'rest_framework',
     'corsheaders',
-    # Apps
+    # Project business apps
     'accounts',
     'menu',
     'cart',
@@ -70,7 +70,9 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'foodiehub_backend.wsgi.application'
 
-# Database Configuration (uses MySQL if configured in .env, otherwise defaults to SQLite)
+# Database Configuration
+IS_VERCEL = os.getenv('VERCEL') == '1'
+
 DB_NAME = os.getenv('DB_NAME')
 if DB_NAME:
     DATABASES = {
@@ -87,10 +89,12 @@ if DB_NAME:
         }
     }
 else:
+    # On Vercel cloud serverless, /tmp is writable; locally it uses project root
+    sqlite_path = Path('/tmp/db.sqlite3') if IS_VERCEL else BASE_DIR / 'db.sqlite3'
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.sqlite3',
-            'NAME': BASE_DIR / 'db.sqlite3',
+            'NAME': sqlite_path,
         }
     }
 
@@ -133,7 +137,6 @@ SESSION_COOKIE_SAMESITE = 'Lax'
 CSRF_COOKIE_HTTPONLY = False
 CSRF_COOKIE_SAMESITE = 'Lax'
 
-# Origin and CORS settings for Local Development & Vercel Deployments
 FRONTEND_URL = os.getenv('FRONTEND_URL', 'http://localhost:5173')
 
 CSRF_TRUSTED_ORIGINS = [

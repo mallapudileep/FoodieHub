@@ -45,7 +45,7 @@ class Command(BaseCommand):
         customer_user.set_password('Customer12345!')
         customer_user.save()
 
-        # 4. Exactly the 7 categories from the uploaded Menu Card
+        # 4. Exactly the 7 categories from your Menu Card
         categories_data = [
             'VEG SNACKS',
             'NON-VEG SNACKS',
@@ -61,7 +61,7 @@ class Command(BaseCommand):
             cat = Category.objects.create(name=cat_name)
             category_objs[cat_name] = cat
 
-        # 5. All 36 dishes from the menu card with exact matching food images
+        # 5. All 36 dishes from your menu card with your custom images and prices
         dishes_data = [
             # ======================== 1. VEG SNACKS ========================
             {
@@ -71,12 +71,10 @@ class Command(BaseCommand):
                 'price': Decimal('240.00'),
                 'image_url': 'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=700&auto=format&fit=crop&q=80',
             },
-            
-        
             {
                 'category': category_objs['VEG SNACKS'],
                 'name': 'Momos',
-                'description': 'Shallow-fried velvety patties crafted from hung curd, crushed coriander, and ginger.',
+                'description': 'Steamed dumplings stuffed with finely minced seasoned vegetables and herbs, served with spicy red chutney.',
                 'price': Decimal('150.00'),
                 'image_url': 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfTchu5UE66R9Gb9RoEiM-13iOyGBvaaZ3mbcyuTTzfw&s=10',
             },
@@ -157,52 +155,51 @@ class Command(BaseCommand):
             {
                 'category': category_objs['MAIN COURSE (VEG)'],
                 'name': 'Paneer Curry',
-                'description': 'Cottage cheese cooked with double the quantity of caramelized and crunchy diced onions in rich onion-tomato gravy.',
+                'description': 'Cottage cheese cooked with diced onions and fresh herbs in rich, aromatic onion-tomato gravy.',
                 'price': Decimal('260.00'),
                 'image_url': 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=700&auto=format&fit=crop&q=80',
             },
-             {
-                            'category': category_objs['MAIN COURSE (VEG)'],
-                            'name': 'Kaju Curry',
-                            'description': 'Soft cottage cheese and cashew nut dumplings simmered in a mildly sweet, rich creamy cashew sauce.',
-                            'price': Decimal('250.00'),
-                            'image_url': 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZw4E0k3y8YtLEaC-nKKTalSvdz1szgt6LqP5CEO_e6Q&s=10',
-                        },
             {
-                            'category': category_objs['MAIN COURSE (VEG)'],
-                            'name': 'Mushroom Curry',
-                            'description': 'Whole button mushrooms stuffed with spiced cheese and fresh herbs, char-grilled in a clay tandoor.',
-                            'price': Decimal('220.00'),
-                            'image_url': 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQH8-qlN-YgpfaiMzLRLu7eEGK6J--_j70g5FsZFs6vpQ&s=10',
-                        },
+                'category': category_objs['MAIN COURSE (VEG)'],
+                'name': 'Kaju Curry',
+                'description': 'Whole roasted cashew nuts simmered in a rich, mildly sweet and creamy onion-cashew sauce.',
+                'price': Decimal('250.00'),
+                'image_url': 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZw4E0k3y8YtLEaC-nKKTalSvdz1szgt6LqP5CEO_e6Q&s=10',
+            },
             {
-                            'category': category_objs['MAIN COURSE (VEG)'],
-                            'name': 'Paneer Butter Masala',
-                            'description': 'Tender soya chaap coated in rich cashew paste, malai cream, and green cardamom, grilled to golden perfection.',
-                            'price': Decimal('230.00'),
-                            'image_url': 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTC7jn-WhkC61ouZLKHHyWM9DygTN6wUmTjShXQes7cBw&s=10',
-                        },
+                'category': category_objs['MAIN COURSE (VEG)'],
+                'name': 'Mushroom Curry',
+                'description': 'Fresh button mushrooms simmered in a spiced traditional Indian masala gravy.',
+                'price': Decimal('220.00'),
+                'image_url': 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQH8-qlN-YgpfaiMzLRLu7eEGK6J--_j70g5FsZFs6vpQ&s=10',
+            },
+            {
+                'category': category_objs['MAIN COURSE (VEG)'],
+                'name': 'Paneer Butter Masala',
+                'description': 'Soft cottage cheese cubes bathed in a satin-smooth gravy of tomatoes, butter, and rich cream.',
+                'price': Decimal('230.00'),
+                'image_url': 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTC7jn-WhkC61ouZLKHHyWM9DygTN6wUmTjShXQes7cBw&s=10',
+            },
             {
                 'category': category_objs['MAIN COURSE (VEG)'],
                 'name': 'Gobi Manchurian',
-                'description': 'Black lentils simmered overnight with dairy butter, rich tomato purée, and dried fenugreek leaves.',
+                'description': 'Crispy battered cauliflower florets tossed in a savory, tangy Indo-Chinese Manchurian sauce.',
                 'price': Decimal('220.00'),
                 'image_url': 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7Bqqlx-Uve2dyvno64RzZurN_M5o3pXMkuTu5WukTTQ&s=10',
             },
             {
                 'category': category_objs['MAIN COURSE (VEG)'],
                 'name': 'Gobi 65',
-                'description': 'Seasonal cauliflower, French beans, carrots, and green peas tossed in North Indian kadai masala.',
+                'description': 'Crispy deep-fried spicy cauliflower florets tossed with curry leaves, mustard seeds, and green chilies.',
                 'price': Decimal('200.00'),
                 'image_url': 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTUo-m-1u_UQ0Tl8kLEhNHOqciyMJz5_edMuc1UD-atGQ&s=10',
             },
-           
 
             # ======================== 4. MAIN COURSE (NON-VEG) ========================
             {
                 'category': category_objs['MAIN COURSE (NON-VEG)'],
                 'name': 'Mutton Curry',
-                'description': 'Authentic Kashmiri mutton curry slow-braised with fragrant fennel, ratanjot, and royal whole spices.',
+                'description': 'Slow-braised tender goat meat cooked in authentic North Indian spices with a fragrant, robust gravy.',
                 'price': Decimal('380.00'),
                 'image_url': 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ97IFEXTs_-q-OEsNn_Gx5KsjtoZFuKVHrO4trUkg41Q&s=10',
             },
@@ -218,7 +215,7 @@ class Command(BaseCommand):
                 'name': 'Fish Curry',
                 'description': 'Tender fish fillets simmered in a spiced coastal curry infused with fresh coconut milk and tamarind.',
                 'price': Decimal('340.00'),
-                'image_url': 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbY1i5JZyULNOkNSc2dVcAzFgHj0M3EE3h3rxDCzyM9A&s=10josh',
+                'image_url': 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbY1i5JZyULNOkNSc2dVcAzFgHj0M3EE3h3rxDCzyM9A&s=10',
             },
             {
                 'category': category_objs['MAIN COURSE (NON-VEG)'],

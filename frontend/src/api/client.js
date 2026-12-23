@@ -36,7 +36,7 @@ export async function fetchWithCsrf(endpoint, options = {}) {
     ...(csrfToken ? { 'X-CSRFToken': csrfToken } : {})
   };
 
-  // Do not set Content-Type header when uploading FormData so browser computes the boundary
+  // Do not set Content-Type header when uploading FormData so browser computes boundary
   if (!(options.body instanceof FormData)) {
     defaultHeaders['Content-Type'] = 'application/json';
   }

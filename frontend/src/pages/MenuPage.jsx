@@ -87,11 +87,11 @@ export default function MenuPage() {
 
   return (
     <div className="container py-4">
-      {/* Hero Banner */}
+      {/* Hero Banner matching the Menu Card */}
       <div className="p-4 p-md-5 mb-4 rounded-4 text-bg-dark shadow text-center">
-        <h1 className="display-5 fw-bold">Authentic Indian Flavours & Delicacies</h1>
+        <h1 className="display-5 fw-bold">Good Food &bull; Great Mood &bull; Memorable Moments</h1>
         <p className="lead my-2 text-light">
-          From sizzling tandoori starters to rich gravies, aromatic biryanis, and chilled drinks.
+          Authentic snacks, main course curries, tandoori breads, sweets, and chilled drinks.
         </p>
       </div>
 
@@ -118,7 +118,7 @@ export default function MenuPage() {
               <input
                 type="text"
                 className="form-control border-start-0"
-                placeholder="Search Snacks, Biryani, Curries, Drinks..."
+                placeholder="Search Tikka, Kebab, Butter Chicken..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
@@ -187,7 +187,7 @@ export default function MenuPage() {
       {loading ? (
         <div className="text-center py-5">
           <div className="spinner-border text-danger" role="status">
-            <span className="visually-hidden">Loading fresh dishes...</span>
+            <span className="visually-hidden">Loading dishes...</span>
           </div>
           <p className="mt-2 text-muted">Loading fresh items...</p>
         </div>
@@ -218,6 +218,7 @@ export default function MenuPage() {
                       className="card-img-top object-fit-cover"
                       style={{ height: '190px' }}
                       loading="lazy"
+                      referrerPolicy="no-referrer"
                       onError={(e) => {
                         e.currentTarget.onerror = null;
                         e.currentTarget.src = 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600&auto=format&fit=crop&q=80';
@@ -244,7 +245,7 @@ export default function MenuPage() {
                     </small>
 
                     <p className="card-text text-secondary small flex-grow-1">
-                      {dish.description || 'Cooked fresh on order using authentic culinary recipes.'}
+                      {dish.description}
                     </p>
 
                     <button

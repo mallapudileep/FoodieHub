@@ -1,5 +1,6 @@
 from decimal import Decimal
 from django.db.models import Q
+from django.core.management import call_command
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import permissions
@@ -7,29 +8,38 @@ from rest_framework.pagination import PageNumberPagination
 from .models import Category, Dish
 from .serializers import CategorySerializer, DishSerializer
 
+def ensure_database_ready():
+    """
+    On cloud serverless platforms like Vercel, automatically runs
+    migrations and populates the menu card dishes on the first request.
+    """
+    try:
+        if not Category.objects.exists() or not Dish.objects.exists():
+            call_command('migrate', interactive=False)
+            call_command('seed_data')
+    except Exception:
+        call_command('migrate', interactive=False)
+        call_command('seed_data')
+
 class MenuPagination(PageNumberPagination):
     page_size = 8
     page_size_query_param = 'page_size'
-    max_page_size = 40
+    max_page_size = 50
 
 class CategoryListView(APIView):
-    """
-    Returns all menu categories ordered alphabetically.
-    """
     permission_classes = [permissions.AllowAny]
 
     def get(self, request):
-        categories = Category.objects.all().order_by('name')
+        ensure_database_ready()
+        categories = Category.objects.all().order_by('id')
         serializer = CategorySerializer(categories, many=True)
         return Response(serializer.data)
 
 class DishListView(APIView):
-    """
-    Returns available dishes with search, category slug, price range filters, and pagination.
-    """
     permission_classes = [permissions.AllowAny]
 
     def get(self, request):
+        ensure_database_ready()
         queryset = Dish.objects.filter(is_available=True).select_related('category')
 
         # Filter: Category slug
@@ -37,14 +47,14 @@ class DishListView(APIView):
         if category_slug:
             queryset = queryset.filter(category__slug=category_slug)
 
-        # Filter: Search query (case-insensitive name or description match)
+        # Filter: Search query
         search_query = request.query_params.get('search', '').strip()
         if search_query:
             queryset = queryset.filter(
                 Q(name__icontains=search_query) | Q(description__icontains=search_query)
             )
 
-        # Filter: Minimum price
+        # Filter: Minimum Price
         min_price = request.query_params.get('min_price', '').strip()
         if min_price:
             try:
@@ -54,7 +64,7 @@ class DishListView(APIView):
             except Exception:
                 pass
 
-        # Filter: Maximum price
+        # Filter: Maximum Price
         max_price = request.query_params.get('max_price', '').strip()
         if max_price:
             try:
